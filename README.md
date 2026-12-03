@@ -17,13 +17,12 @@ MustHave/
 
 ---
 
-## O que precisa estar instalado
+## O que precisa para rodar
 
-- **Docker Desktop**, que roda o banco e a API. Abra o Docker antes de começar.
+- **Docker Desktop**, que roda o banco e a API. 
 - **Android Studio**, que roda o app.
 - **Git**, para clonar o projeto.
 
-Você **não** precisa instalar Java, Maven nem PostgreSQL: o Docker cuida disso.
 
 ---
 
@@ -42,9 +41,9 @@ Depois disso, a API:
 2. cria as tabelas sozinha (as migrations em `backend/src/main/resources/db/migration`);
 3. importa as roupas das lojas, o que leva mais ou menos 1 minuto e **precisa de internet**.
 
-Para conferir se está funcionando, abra no navegador:
+Para conferir, abra no navegador:
 <http://localhost:8080/api/clothes?category=TOP>.
-Se aparecer uma lista em JSON, está tudo certo.
+Se aparecer uma lista em JSON(vou achar esse cara ainda), está tudo certo.
 
 > **Não precisa configurar o `application.properties`.** Todos os valores têm um padrão que já
 > combina com o `docker-compose.yml` (banco `musthave`, usuário `musthave`, senha `musthave`).
@@ -56,8 +55,7 @@ Se aparecer uma lista em JSON, está tudo certo.
 
 1. No Android Studio: **File > Open** e escolha a pasta **`frontend`**.
    Não abra a raiz `musthave` nem a pasta `frontend/app`, senão o Gradle não encontra o projeto.
-2. Espere o **Gradle Sync** terminar (barra de progresso embaixo).
-3. Escolha um emulador ou celular no topo e clique em ▶ (ou Shift+F10).
+2. Escolha um emulador ou celular no topo e clique em ▶ (ou Shift+F10).
 
 ### No emulador
 Funciona direto. O app percebe que está no emulador e usa o endereço `10.0.2.2`,
@@ -104,24 +102,22 @@ As rotas com 🔒 precisam do header `Authorization: Bearer <token>`. O token ve
 | POST | `/api/auth/register` | cadastro `{ "username", "birthDate": "dd/MM/yyyy", "password" }` |
 | POST | `/api/auth/login` | login `{ "username", "password" }` → `{ "token" }` |
 | GET | `/api/clothes?category=TOP` | roupas por categoria: `HAT`, `TOP`, `PANTS`, `SHOES` |
-| GET 🔒 | `/api/me` | dados do perfil |
-| PUT 🔒 | `/api/me` | editar `{ "username", "birthDate" }` |
-| DELETE 🔒 | `/api/me` | excluir a conta (apaga junto os pedidos e os favoritos) |
-| GET 🔒 | `/api/me/saved` | listar favoritos |
-| GET 🔒 | `/api/me/saved/{clothingId}` | confere se a roupa está salva (200 ou 404) |
-| POST 🔒 | `/api/me/saved/{clothingId}` | salvar nos favoritos |
-| DELETE 🔒 | `/api/me/saved/{clothingId}` | tirar dos favoritos |
-| POST 🔒 | `/api/me/orders` | finalizar compra `{ "items": [{ "clothingId": 12, "quantity": 1 }] }` |
-| GET 🔒 | `/api/me/orders` | listar pedidos |
-| GET 🔒 | `/api/me/orders/{id}` | um pedido |
-| PUT 🔒 | `/api/me/orders/{id}` | trocar os itens (antes de ser enviado) |
-| DELETE 🔒 | `/api/me/orders/{id}` | cancelar (antes de ser enviado) |
+| GET | `/api/me` | dados do perfil |
+| PUT | `/api/me` | editar `{ "username", "birthDate" }` |
+| DELETE | `/api/me` | excluir a conta (apaga junto os pedidos e os favoritos) |
+| GET | `/api/me/saved` | listar favoritos |
+| GET | `/api/me/saved/{clothingId}` | confere se a roupa está salva (200 ou 404) |
+| POST | `/api/me/saved/{clothingId}` | salvar nos favoritos |
+| DELETE | `/api/me/saved/{clothingId}` | tirar dos favoritos |
+| POST | `/api/me/orders` | finalizar compra `{ "items": [{ "clothingId": 12, "quantity": 1 }] }` |
+| GET | `/api/me/orders` | listar pedidos |
+| GET | `/api/me/orders/{id}` | um pedido |
+| PUT | `/api/me/orders/{id}` | trocar os itens (antes de ser enviado) |
+| DELETE | `/api/me/orders/{id}` | cancelar (antes de ser enviado) |
 
 ---
 
 ## Banco de dados
-
-O banco **não** vai para o Git como arquivo. O que vai é a receita para criá-lo:
 
 - `backend/docker-compose.yml`: sobe o PostgreSQL.
 - `backend/src/main/resources/db/migration/V*.sql`: as tabelas. O Flyway roda cada arquivo
@@ -155,6 +151,4 @@ select * from users;      -- (sair: \q)
 |---|---|
 | `port is already allocated` (5432 ou 8080) | Outro programa usa a porta: outro Postgres ou a API rodando pelo IntelliJ. Feche e rode de novo. |
 | `Task 'prepareKotlinBuildScriptModel' not found` | Você abriu a pasta errada no Android Studio. Abra **`frontend`**. |
-| ▶ / Shift+F10 não faz nada | O Gradle Sync falhou ou não tem aparelho selecionado no topo. |
-| App: "Sem conexão com a API" | No celular, rode `adb reverse tcp:8080 tcp:8080`. Confira se o link do Passo 1 abre no navegador. |
 | Lista de roupas vazia | A importação precisa de internet. Veja `docker compose logs api`. |
