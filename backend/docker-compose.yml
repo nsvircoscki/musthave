@@ -1,0 +1,50 @@
+# Sobe o banco (Postgres) e a API juntos.
+#   Subir tudo:            docker compose up -d --build
+#   Ver os logs da API:    docker compose logs -f api
+#   Parar:                 docker compose down       (os dados continuam guardados)
+#   Apagar os dados:       docker compose down -v
+#
+# Só o banco (para rodar a API pelo IntelliJ ou com .\mvnw spring-boot:run):
+#   docker compose up -d db
+
+# Nome fixo do projeto: o Docker usa ele no nome do volume do banco.
+# Sem isso, o nome viria da pasta e mudar a pasta de lugar "perderia" os dados.
+name: musthave-api
+
+services:
+  db:
+    image: postgres:17
+    container_name: musthave-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: musthave
+      POSTGRES_USER: musthave
+      POSTGRES_PASSWORD: musthave
+    ports:
+      - "5432:5432"
+    volumes:
+      - musthave-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U musthave -d musthave"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    container_name: musthave-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy   # só liga a API quando o banco estiver pronto
+    environment:
+      # Dentro do Docker, o banco não está em "localhost": cada container é uma máquina.
+      # "db" é o nome do serviço acima, e o Docker resolve esse nome sozinho.
+      DB_URL: jdbc:postgresql://db:5432/musthave
+      DB_USER: musthave
+      DB_PASSWORD: musthave
+    ports:
+      - "8080:8080"
+
+volumes:
+  musthave-data:
