@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_sheet"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="24dp">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_sheet_handle" />
+
+    <TextView
+        style="@style/OrderText.Title"
+        android:layout_marginTop="18dp"
+        android:text="Editar perfil"
+        android:textSize="20sp" />
+
+    <TextView
+        style="@style/EditProfileLabel"
+        android:text="Nome de usuário" />
+
+    <EditText
+        android:id="@+id/editUsername"
+        style="@style/EditProfileField"
+        android:autofillHints="username"
+        android:hint="Nome de usuário"
+        android:inputType="text" />
+
+    <TextView
+        style="@style/EditProfileLabel"
+        android:text="Data de nascimento" />
+
+    <EditText
+        android:id="@+id/editBirthDate"
+        style="@style/EditProfileField"
+        android:focusable="false"
+        android:hint="dd/mm/aaaa"
+        android:importantForAutofill="no"
+        android:inputType="none" />
+
+    <TextView
+        android:id="@+id/editSaveButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_checkout_button"
+        android:foreground="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:text="Salvar alterações"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_catalog_card"
+    android:minHeight="150dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="16dp">
+
+    <ImageView
+        android:id="@+id/itemImage"
+        android:layout_width="100dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="12dp"
+        android:contentDescription="Produto"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/itemName"
+        style="@style/OrderText.Title"
+        android:layout_width="0dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="16dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/itemImage"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/itemBrand"
+        style="@style/OrderText.AccentHK"
+        android:layout_width="0dp"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="@id/itemName"
+        app:layout_constraintStart_toStartOf="@id/itemName"
+        app:layout_constraintTop_toBottomOf="@id/itemName" />
+
+    <TextView
+        android:id="@+id/itemPrice"
+        style="@style/OrderText.Title"
+        android:layout_marginTop="6dp"
+        app:layout_constraintStart_toStartOf="@id/itemName"
+        app:layout_constraintTop_toBottomOf="@id/itemBrand" />
+
+    <TextView
+        android:id="@+id/itemMinus"
+        style="@style/OrderQtyButton"
+        android:layout_marginTop="12dp"
+        android:text="-"
+        app:layout_constraintStart_toStartOf="@id/itemName"
+        app:layout_constraintTop_toBottomOf="@id/itemPrice" />
+
+    <TextView
+        android:id="@+id/itemQuantity"
+        style="@style/OrderText.Title"
+        android:layout_width="36dp"
+        android:gravity="center"
+        android:text="1"
+        app:layout_constraintBottom_toBottomOf="@id/itemMinus"
+        app:layout_constraintStart_toEndOf="@id/itemMinus"
+        app:layout_constraintTop_toTopOf="@id/itemMinus" />
+
+    <TextView
+        android:id="@+id/itemPlus"
+        style="@style/OrderQtyButton"
+        android:text="+"
+        app:layout_constraintStart_toEndOf="@id/itemQuantity"
+        app:layout_constraintTop_toTopOf="@id/itemMinus" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

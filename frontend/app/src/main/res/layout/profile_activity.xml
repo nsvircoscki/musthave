@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:orientation="vertical"
+    tools:context=".ProfileActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="16dp">
+
+        <ImageButton
+            android:id="@+id/profileBackButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Voltar"
+            android:src="@drawable/ic_arrow_back" />
+
+        <TextView
+            android:id="@+id/profileUsername"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#181818"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            tools:text="usuario" />
+
+        <TextView
+            android:id="@+id/profileLogout"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="Sair"
+            android:textColor="#ED4956"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/profilePhoto"
+            android:layout_width="86dp"
+            android:layout_height="86dp"
+            android:background="#EFEFEF"
+            android:contentDescription="Foto de perfil. Toque para trocar"
+            android:padding="1dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_profile_circle"
+            app:shapeAppearanceOverlay="@style/CircleImage"
+            app:strokeColor="#DBDBDB"
+            app:strokeWidth="1dp" />
+
+        <LinearLayout
+            android:id="@+id/profileFavoritesStat"
+            style="@style/ProfileStat">
+
+            <TextView
+                android:id="@+id/profileSavedCount"
+                style="@style/ProfileStatValue"
+                tools:text="3" />
+
+            <TextView
+                style="@style/ProfileStatLabel"
+                android:text="favoritos" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/profileOrdersStat"
+            style="@style/ProfileStat">
+
+            <TextView
+                android:id="@+id/profileOrdersCount"
+                style="@style/ProfileStatValue"
+                tools:text="2" />
+
+            <TextView
+                style="@style/ProfileStatLabel"
+                android:text="pedidos" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/profileName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:textColor="#181818"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        tools:text="Nome" />
+
+    <TextView
+        android:id="@+id/profileBirthDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:textColor="#737373"
+        android:textSize="14sp"
+        tools:text="Nascimento: 01/01/2000" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/profileEditButton"
+            style="@style/ProfileButton"
+            android:layout_marginEnd="6dp"
+            android:text="Editar perfil" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/profileEditPhotoButton"
+            style="@style/ProfileButton"
+            android:layout_marginStart="6dp"
+            android:text="Editar foto" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="20dp"
+        android:background="#EFEFEF" />
+
+    <TextView
+        android:id="@+id/profileFavoritesRow"
+        style="@style/ProfileRow"
+        android:drawableStart="@drawable/ic_heart"
+        android:text="Favoritos" />
+
+    <TextView
+        android:id="@+id/profileOrdersRow"
+        style="@style/ProfileRow"
+        android:drawableStart="@drawable/ic_bag"
+        android:text="Meus pedidos" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/profileDeleteAccount"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="24dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="Excluir conta"
+        android:textColor="#ED4956"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

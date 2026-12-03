@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="107dp"
+        android:clipToPadding="false"
+        android:paddingTop="29dp"
+        android:paddingBottom="190dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:id="@+id/cartItemsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:orientation="vertical"
+            android:paddingStart="25dp"
+            android:paddingEnd="29dp">
+        </LinearLayout>
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/ordersLink"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_marginEnd="12dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="Meus pedidos"
+        android:textColor="#2E769F"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/backButton" />
+
+    <TextView
+        android:id="@+id/cartEmpty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="32dp"
+        android:text="Seu carrinho está vazio.
+Toque numa roupa e em Adicionar ao carrinho."
+        android:textColor="#737373"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/titleTextView"
+        style="@style/OrderText.TitleHK"
+        android:layout_marginTop="39dp"
+        android:text="Carrinho"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@+id/backButton"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="85dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Voltar"
+        android:scaleType="center"
+        android:src="@drawable/ic_arrow_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/bagIcon"
+        android:layout_width="79dp"
+        android:layout_height="69dp"
+        android:layout_marginTop="60dp"
+        android:contentDescription="Sacola"
+        android:scaleType="centerCrop"
+        android:src="@drawable/hk_kitty_bags"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/scrollIndicator"
+        android:layout_width="8dp"
+        android:layout_height="602dp"
+        android:layout_marginTop="145dp"
+        android:layout_marginEnd="11dp"
+        android:background="@drawable/bg_scroll_indicator"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/summaryPanel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_summary_panel"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/subtotalLabel"
+            style="@style/OrderText.Muted"
+            android:layout_marginStart="25dp"
+            android:layout_marginTop="18dp"
+            android:text="Subtotal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/subtotalValue"
+            style="@style/OrderText.Muted"
+            android:layout_marginEnd="29dp"
+            android:text="$24.99"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/subtotalLabel" />
+
+        <TextView
+            android:id="@+id/shippingLabel"
+            style="@style/OrderText.Muted"
+            android:layout_marginTop="51dp"
+            android:text="Frete"
+            app:layout_constraintStart_toStartOf="@id/subtotalLabel"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/shippingValue"
+            style="@style/OrderText.Muted"
+            android:text="$24.99"
+            app:layout_constraintEnd_toEndOf="@id/subtotalValue"
+            app:layout_constraintTop_toTopOf="@id/shippingLabel" />
+
+        <TextView
+            android:id="@+id/totalLabel"
+            style="@style/OrderText.Title"
+            android:layout_marginTop="83dp"
+            android:text="Total"
+            app:layout_constraintStart_toStartOf="@id/subtotalLabel"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/totalValue"
+            style="@style/OrderText.Title"
+            android:text="$24.99"
+            app:layout_constraintEnd_toEndOf="@id/subtotalValue"
+            app:layout_constraintTop_toTopOf="@id/totalLabel" />
+
+        <Button
+            android:id="@+id/checkoutButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="17dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="16dp"
+            android:layout_marginEnd="21dp"
+            android:background="@drawable/bg_checkout_button_hk"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:padding="0dp"
+            android:text="Finalizar compra"
+            android:textAllCaps="false"
+            android:textColor="#75000000"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/totalLabel"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

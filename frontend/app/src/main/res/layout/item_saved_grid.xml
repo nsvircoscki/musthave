@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    android:background="@drawable/bg_filter_option"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/savedImage"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter" />
+
+    <TextView
+        android:id="@+id/savedBrand"
+        style="@style/OrderText.Accent"
+        android:layout_marginTop="10dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAllCaps="true"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/savedName"
+        style="@style/OrderText"
+        android:layout_width="match_parent"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:lines="2"
+        android:textColor="#181818"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/savedPrice"
+        style="@style/OrderText.Title"
+        android:layout_marginTop="6dp"
+        android:textSize="16sp" />
+
+</LinearLayout>

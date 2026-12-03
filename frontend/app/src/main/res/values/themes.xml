@@ -1,0 +1,207 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.MustHave" parent="Theme.Material3.Light.NoActionBar">
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.MustHave.BottomSheet</item>
+    </style>
+
+    <style name="ThemeOverlay.MustHave.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/MustHave.BottomSheet</item>
+    </style>
+
+    <style name="MustHave.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.MustHave" parent="Base.Theme.MustHave" />
+
+    <style name="RegisterField">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">58dp</item>
+        <item name="android:layout_marginStart">24dp</item>
+        <item name="android:layout_marginEnd">24dp</item>
+        <item name="layout_constraintStart_toStartOf">parent</item>
+        <item name="layout_constraintEnd_toEndOf">parent</item>
+        <item name="layout_constraintWidth_max">345dp</item>
+        <item name="android:background">@drawable/bg_register_field</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:textColor">#252525</item>
+        <item name="android:textColorHint">#252525</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="FilterOption">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">136dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_filter_option</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">12dp</item>
+    </style>
+
+    <style name="FilterOptionImage">
+        <item name="android:layout_width">76dp</item>
+        <item name="android:layout_height">76dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <style name="FilterOptionLabel" parent="OrderText">
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textColor">#181818</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="ProfileStat">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <style name="ProfileStatValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:text">–</item>
+        <item name="android:textColor">#181818</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ProfileStatLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#181818</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="ProfileButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">#181818</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">#EFEFEF</item>
+        <item name="cornerRadius">8dp</item>
+    </style>
+
+    <style name="ProfileRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:drawableEnd">@drawable/ic_chevron_right</item>
+        <item name="android:drawablePadding">16dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textColor">#181818</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="EditProfileLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">18dp</item>
+        <item name="android:textColor">#737373</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="EditProfileField">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:background">@drawable/bg_filter_option</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textColor">#181818</item>
+        <item name="android:textColorHint">#9A9A9A</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="CircleImage">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="CatalogPrice">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">9dp</item>
+        <item name="android:text">R$ 00,00</item>
+        <item name="android:textColor">#000000</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="OrderText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="OrderText.Title">
+        <item name="android:textColor">#181818</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="OrderText.Accent">
+        <item name="android:textColor">#2E769F</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="OrderText.Muted">
+        <item name="android:textColor">#99181818</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="OrderStatusPill" parent="OrderText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">61dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
+        <item name="android:background">@drawable/bg_status_pill</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">#75000000</item>
+        <item name="android:textSize">10sp</item>
+    </style>
+
+    <style name="OrderText.AccentHK">
+        <item name="android:textColor">#FF7294</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="OrderText.TitleHK">
+        <item name="android:textColor">#FF7294</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="OrderStatusPill.HK">
+        <item name="android:background">@drawable/bg_status_pill_hk</item>
+    </style>
+
+    <style name="OrderQtyButton" parent="OrderText.Title">
+        <item name="android:layout_width">30dp</item>
+        <item name="android:layout_height">29dp</item>
+        <item name="android:background">@drawable/bg_qty_button</item>
+        <item name="android:gravity">center</item>
+    </style>
+</resources>

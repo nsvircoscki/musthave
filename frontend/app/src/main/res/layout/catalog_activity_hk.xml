@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    tools:context=".CatalogActivity">
+
+    <TextView
+        android:id="@+id/titleTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="61dp"
+        android:text="Catálogo"
+        android:textColor="#FF7294"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/bagIcon"
+        android:layout_width="63dp"
+        android:layout_height="55dp"
+        android:layout_marginTop="44dp"
+        android:layout_marginEnd="9dp"
+        android:contentDescription="Sacola"
+        android:scaleType="centerCrop"
+        android:src="@drawable/hk_kitty_bags"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/filterBarLayout"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="99dp"
+        android:background="@drawable/bg_sort_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/sortTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ordenar"
+            android:textColor="#FFC5D3"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:layout_width="12dp"
+            android:layout_height="19dp"
+            android:layout_marginStart="23dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sort_chevrons_hk" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/filterTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Filtrar"
+            android:textColor="#FFC5D3"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingBottom="130dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/filterBarLayout">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gridCenterGuide"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.5" />
+
+            <ImageButton
+                android:id="@+id/favoritesButton"
+                android:layout_width="38dp"
+                android:layout_height="68dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Favoritos"
+                android:scaleType="centerCrop"
+                android:src="@drawable/hk_kitty_heart"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/productCard1"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="27dp"
+                android:layout_marginTop="107dp"
+                android:layout_marginEnd="25dp"
+                android:background="@drawable/bg_catalog_card"
+                app:layout_constraintDimensionRatio="H,163:190"
+                app:layout_constraintEnd_toStartOf="@id/gridCenterGuide"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:contentDescription="Boné"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/outfit_cap"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.9263"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="1.0"
+                    app:layout_constraintWidth_percent="0.7178" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/productPrice1"
+                style="@style/CatalogPrice"
+                app:layout_constraintEnd_toEndOf="@id/productCard1"
+                app:layout_constraintStart_toStartOf="@id/productCard1"
+                app:layout_constraintTop_toBottomOf="@id/productCard1" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/productCard2"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="26dp"
+                android:layout_marginEnd="26dp"
+                android:background="@drawable/bg_catalog_card"
+                app:layout_constraintDimensionRatio="H,163:190"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/gridCenterGuide"
+                app:layout_constraintTop_toTopOf="@id/productCard1">
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:contentDescription="Moletom"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/outfit_hoodie"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.7632"
+                    app:layout_constraintHorizontal_bias="0.6"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.4889"
+                    app:layout_constraintWidth_percent="0.8466" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/productPrice2"
+                style="@style/CatalogPrice"
+                app:layout_constraintEnd_toEndOf="@id/productCard2"
+                app:layout_constraintStart_toStartOf="@id/productCard2"
+                app:layout_constraintTop_toBottomOf="@id/productCard2" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/productCard3"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="27dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="25dp"
+                android:background="@drawable/bg_catalog_card"
+                app:layout_constraintDimensionRatio="H,163:190"
+                app:layout_constraintEnd_toStartOf="@id/gridCenterGuide"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/productPrice1">
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:contentDescription="Calça"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/outfit_pants"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.8632"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.5385"
+                    app:layout_constraintWidth_percent="0.5706" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/productPrice3"
+                style="@style/CatalogPrice"
+                app:layout_constraintEnd_toEndOf="@id/productCard3"
+                app:layout_constraintStart_toStartOf="@id/productCard3"
+                app:layout_constraintTop_toBottomOf="@id/productCard3" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/productCard4"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="26dp"
+                android:layout_marginEnd="26dp"
+                android:background="@drawable/bg_catalog_card"
+                android:clipChildren="false"
+                app:layout_constraintDimensionRatio="H,163:190"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/gridCenterGuide"
+                app:layout_constraintTop_toTopOf="@id/productCard3">
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:contentDescription="Tênis"
+                    android:rotation="90"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/outfit_shoes"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.9978"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.6545" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/productPrice4"
+                style="@style/CatalogPrice"
+                app:layout_constraintEnd_toEndOf="@id/productCard4"
+                app:layout_constraintStart_toStartOf="@id/productCard4"
+                app:layout_constraintTop_toBottomOf="@id/productCard4" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <include
+        android:id="@+id/bottomNav"
+        layout="@layout/layout_hk_bottom_nav"
+        android:layout_width="0dp"
+        android:layout_height="123dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
